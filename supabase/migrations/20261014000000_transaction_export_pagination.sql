@@ -141,7 +141,7 @@ begin
     );
   end if;
 
-  select pg_catalog.coalesce(pg_catalog.jsonb_agg(row), '[]'::jsonb)
+  select coalesce(pg_catalog.jsonb_agg(row), '[]'::jsonb)
   into export_rows
   from (
     select

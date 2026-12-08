@@ -21,11 +21,11 @@ export async function login(formData: FormData) {
   })
   const next = getSafeInternalPath(formData.get('next')?.toString(), '/workspace/select')
 
-  if (!parsed.success) redirect(authErrorPath('/auth/login', 'Email atau kata sandi tidak valid.', next))
+  if (!parsed.success) redirect(authErrorPath('/auth/login', 'invalid_credentials', next))
 
   const supabase = await createClient()
   const { error } = await supabase.auth.signInWithPassword(parsed.data)
-  if (error) redirect(authErrorPath('/auth/login', 'Email atau kata sandi salah.', next))
+  if (error) redirect(authErrorPath('/auth/login', 'invalid_credentials', next))
 
   redirect(next)
 }
