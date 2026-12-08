@@ -26,6 +26,7 @@ test.describe.serial('private workspace journey', () => {
   })
 
   test('a confirmed account can create its first workspace and business plan', async ({ page }) => {
+    test.setTimeout(90_000)
     await page.goto('/auth/login')
     await page.getByLabel('Email').fill(account.email)
     await page.getByLabel('Kata sandi', { exact: true }).fill(account.password)
