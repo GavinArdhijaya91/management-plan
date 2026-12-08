@@ -49,7 +49,7 @@ test.describe.serial('private workspace journey', () => {
     await page.getByLabel('Tampilkan status aktivitas').uncheck()
     await page.getByRole('button', { name: 'Simpan profil' }).click()
     await expect(page).toHaveURL(/\/profile\?success=/)
-    await expect(page.getByRole('status')).toContainText('Profil berhasil diperbarui.')
+    await expect(page.getByRole('status').filter({ hasText: 'Profil berhasil diperbarui.' })).toBeVisible()
 
     await page.goto('/collaboration')
     await expect(page.getByText('Memastikan kolaborasi berjalan')).toBeVisible()
@@ -63,7 +63,7 @@ test.describe.serial('private workspace journey', () => {
     await createAgendaDialog.getByLabel('Kategori').selectOption('supplier')
     await createAgendaDialog.getByLabel('Catatan (opsional)').fill('Agenda privat yang dibuat melalui browser.')
     await createAgendaDialog.getByRole('button', { name: 'Tambah agenda', exact: true }).click()
-    await expect(page.getByRole('status')).toContainText('Agenda berhasil ditambahkan.')
+    await expect(page.getByRole('status').filter({ hasText: 'Agenda berhasil ditambahkan.' })).toBeVisible()
     await expect(page.getByText('Bayar supplier E2E')).toBeVisible()
 
     await page.getByRole('button', { name: 'Edit' }).click()
@@ -85,7 +85,7 @@ test.describe.serial('private workspace journey', () => {
     await page.getByLabel('Catatan').fill('Penjualan E2E untuk bukti target omzet.')
     await page.getByRole('button', { name: 'Simpan transaksi' }).click()
     await expect(page).toHaveURL(/\/management\?success=/)
-    await expect(page.getByRole('status')).toContainText('Transaksi berhasil ditambahkan.')
+    await expect(page.getByRole('status').filter({ hasText: 'Transaksi berhasil ditambahkan.' })).toBeVisible()
     await expect(page.getByText(/1\.500\.000/)).toBeVisible()
 
     await page.goto('/planning')
@@ -146,7 +146,9 @@ test.describe.serial('private workspace journey', () => {
     await contributionComposer.getByLabel('Catatan hubungan').fill('Hasil bersih transaksi menjadi pembanding aktual.')
     await contributionComposer.getByRole('button', { name: 'Hubungkan transaksi' }).click()
     await expect(page).toHaveURL(/\/planning\/metrics\?success=/)
-    await expect(page.getByRole('status')).toContainText('Kontribusi transaksi berhasil dihubungkan ke target.')
+    await expect(
+      page.getByRole('status').filter({ hasText: 'Kontribusi transaksi berhasil dihubungkan ke target.' }),
+    ).toBeVisible()
     await expect(measurementRegister.getByText('Rekonsiliasi', { exact: true }).locator('..')).toContainText('Selaras')
 
     await page.getByRole('link', { name: 'Buka evaluasi' }).click()
@@ -179,7 +181,7 @@ test.describe.serial('private workspace journey', () => {
         url.searchParams.get('success') === 'Evaluasi difinalisasi dan evidence telah dikunci.',
       { timeout: 15_000 },
     )
-    await expect(page.getByRole('status')).toContainText('Evaluasi difinalisasi')
+    await expect(page.getByRole('status').filter({ hasText: 'Evaluasi difinalisasi' })).toBeVisible()
     await expect(page.getByText('Finalized', { exact: true })).toBeVisible()
     await page.goto('/notifications')
     await expect(page.getByText('Evaluasi bisnis difinalisasi')).toBeVisible()
