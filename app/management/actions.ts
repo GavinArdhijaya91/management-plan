@@ -62,5 +62,5 @@ export async function createPrivateTransactionAction(formData: FormData) {
   revalidatePath('/management')
   revalidatePath('/planning/metrics')
   revalidatePath('/dashboard')
-  redirect(`/management?success=${encodeURIComponent('Transaksi berhasil ditambahkan.')}`)
+  redirect('/management?success=transaction_added')
 }

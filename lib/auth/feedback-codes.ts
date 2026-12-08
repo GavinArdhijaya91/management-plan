@@ -21,6 +21,8 @@ export const PAGE_NOTICE_MESSAGES = {
   workspace_required: 'Pilih workspace terlebih dahulu.',
   permission_denied: 'Role Anda tidak memiliki izin untuk aksi itu.',
   saved: 'Perubahan berhasil disimpan.',
+  profile_updated: 'Profil berhasil diperbarui.',
+  transaction_added: 'Transaksi berhasil ditambahkan.',
   invite_sent: 'Undangan berhasil dikirim.',
   export_ready: 'Ekspor berhasil disiapkan.',
 } as const

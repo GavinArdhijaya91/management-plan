@@ -108,5 +108,5 @@ export async function updateProfileAction(formData: FormData) {
 
   revalidatePath('/profile')
   revalidatePath('/collaboration')
-  redirect('/profile?success=Profil berhasil diperbarui.')
+  redirect('/profile?success=profile_updated')
 }

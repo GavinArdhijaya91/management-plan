@@ -46,6 +46,7 @@ $$;
 select ok(true, 'paginated export count matches rows');
 
 -- 3. Helper permission member.manage ada dan Manager lolos.
+reset role;
 select has_function('private', 'require_member_manager', array['uuid']);
 
 do $$
